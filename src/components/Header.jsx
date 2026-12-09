@@ -6,8 +6,18 @@ function Header() {
       <div className="header-container">
 
         <div className="logo">
-          <h1>Tecnología <span>con Sentido</span></h1>
-          <p>Formación docente con propósito</p>
+
+          <img
+            src="/images/logo.png"
+            alt="Logo de Tecnología con Sentido"
+            className="logo-imagen"
+          />
+
+          <div className="logo-texto">
+            <h1>Tecnología <span>con Sentido</span></h1>
+            <p>Formación docente con propósito</p>
+          </div>
+
         </div>
 
         <NavBar />

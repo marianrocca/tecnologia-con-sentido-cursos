@@ -1,8 +1,16 @@
 import { Link } from 'react-router-dom'
+import SEO from '../components/SEO'
 
 function Home() {
     return (
+      
       <section className="hero-section">
+        
+        <SEO
+          titulo="Inicio"
+          descripcion="Formación docente con propósito. Cursos y recursos para enseñar, crear e innovar en el aula con tecnología."
+        />
+
         <div className="hero-content">
   
           <span className="hero-label">

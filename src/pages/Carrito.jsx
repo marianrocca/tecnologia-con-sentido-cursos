@@ -1,5 +1,7 @@
-import { Link } from 'react-router-dom'
-import { useCart } from '../context/CartContext'
+﻿import { Link } from 'react-router-dom'
+import { useCart } from '../context/useCart.js'
+import SEO from '../components/SEO'
+import { FaTrash } from 'react-icons/fa'
 
 function Carrito() {
   const {
@@ -7,7 +9,8 @@ function Carrito() {
     cantidadTotal,
     addToCart,
     removeFromCart,
-    decreaseQuantity
+    decreaseQuantity,
+    clearCart
   } = useCart()
 
   const precioTotal = carrito.reduce(
@@ -21,11 +24,18 @@ function Carrito() {
 
   return (
     <section className="carrito">
+
+      <SEO
+        titulo="Carrito"
+        descripcion="Consultá los cursos seleccionados para tu formación docente en Tecnología con Sentido."
+      />
+
       <h2>Mi carrito de cursos</h2>
 
       {carrito.length === 0 ? (
         <div className="carrito-vacio">
           <p>Tu carrito está vacío.</p>
+
           <Link to="/productos" className="boton-carrito">
             Explorar cursos
           </Link>
@@ -46,26 +56,26 @@ function Carrito() {
                 </p>
 
                 <div className="controles-cantidad">
-            <span>Cantidad:</span>
+                  <span>Cantidad:</span>
 
-            <button
-              type="button"
-              onClick={() => decreaseQuantity(producto.id)}
-              aria-label={`Quitar una unidad de ${producto.nombre}`}
-            >
-              −
-            </button>
+                  <button
+                    type="button"
+                    onClick={() => decreaseQuantity(producto.id)}
+                    aria-label={`Quitar una unidad de ${producto.nombre}`}
+                  >
+                    −
+                  </button>
 
-            <span>{producto.cantidad}</span>
+                  <span>{producto.cantidad}</span>
 
-            <button
-              type="button"
-              onClick={() => addToCart(producto)}
-              aria-label={`Agregar una unidad de ${producto.nombre}`}
-            >
-              +
-            </button>
-          </div>
+                  <button
+                    type="button"
+                    onClick={() => addToCart(producto)}
+                    aria-label={`Agregar una unidad de ${producto.nombre}`}
+                  >
+                    +
+                  </button>
+                </div>
 
                 <p className="carrito-subtotal">
                   Subtotal: $
@@ -75,17 +85,16 @@ function Carrito() {
                 </p>
 
                 <button
-            type="button"
-            className="boton-eliminar"
-            onClick={() => removeFromCart(producto.id)}
-          >
-            🗑️ Eliminar curso
-          </button>
+                  type="button"
+                  className="boton-eliminar"
+                  onClick={() => removeFromCart(producto.id)}
+                  aria-label={`Eliminar ${producto.nombre} del carrito`}
+                >
+                  <FaTrash aria-hidden="true" /> Eliminar curso
+                </button>
               </article>
             ))}
           </div>
-
-          
 
           <aside className="carrito-resumen">
             <h3>Resumen de compra</h3>
@@ -97,6 +106,14 @@ function Carrito() {
             <h3>
               Total: ${formatoPrecio(precioTotal)}
             </h3>
+
+            <button
+              type="button"
+              className="boton-eliminar"
+              onClick={clearCart}
+            >
+              <FaTrash aria-hidden="true" /> Vaciar carrito
+            </button>
 
             <Link
               to="/productos"

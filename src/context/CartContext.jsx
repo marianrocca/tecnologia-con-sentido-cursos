@@ -1,6 +1,5 @@
-import { createContext, useContext, useState } from 'react'
-
-const CartContext = createContext()
+import { useState } from 'react'
+import { CartContext } from './cartContext.js'
 
 export function CartProvider({ children }) {
 
@@ -46,6 +45,11 @@ export function CartProvider({ children }) {
     )
   }
 
+  // VACIAR EL CARRITO
+  const clearCart = () => {
+    setCarrito([])
+  }
+
   // CALCULAR LA CANTIDAD TOTAL
   const cantidadTotal = carrito.reduce(
     (total, item) => total + item.cantidad,
@@ -59,15 +63,11 @@ export function CartProvider({ children }) {
         addToCart,
         removeFromCart,
         decreaseQuantity,
+        clearCart,
         cantidadTotal
       }}
     >
       {children}
     </CartContext.Provider>
   )
-}
-
-// HOOK PERSONALIZADO
-export function useCart() {
-  return useContext(CartContext)
 }

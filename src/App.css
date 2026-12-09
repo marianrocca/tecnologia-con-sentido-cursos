@@ -128,6 +128,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  height: 100%;
 }
 
 .item:hover {
@@ -468,4 +469,239 @@
   border-radius: 16px;
   display: block;
   margin: 24px auto;
+}
+
+/* LOGO INSTITUCIONAL */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-imagen {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.logo-texto {
+  display: flex;
+  flex-direction: column;
+}
+
+/* LOGO EN CELULARES */
+
+@media (max-width: 768px) {
+  .logo-imagen {
+    width: 55px;
+    height: 55px;
+  }
+
+  .logo {
+    gap: 10px;
+  }
+}
+
+/* AUTENTICACIÓN */
+
+.auth-container {
+  min-height: 65vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #eef8f7, #ffffff);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 35px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(16, 42, 67, 0.10);
+  box-sizing: border-box;
+}
+
+.auth-card h2 {
+  color: #102a43;
+  font-size: 30px;
+  text-align: center;
+  margin: 0 0 10px;
+}
+
+.auth-card p {
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-card label {
+  font-weight: 600;
+  color: #102a43;
+  font-size: 15px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.auth-card input:focus {
+  outline: 2px solid #00a896;
+  outline-offset: 2px;
+}
+
+.auth-boton {
+  margin-top: 12px;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #00a896;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.auth-boton:hover {
+  background: #008577;
+}
+
+.auth-boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-card .auth-enlace {
+  margin-top: 25px;
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
+.auth-enlace a {
+  color: #008577;
+  font-weight: 600;
+}
+
+.auth-error {
+  background: #fff1f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+/* AUTENTICACIÓN EN CELULARES */
+
+@media (max-width: 480px) {
+  .auth-container {
+    padding: 30px 15px;
+  }
+
+  .auth-card {
+    padding: 25px 20px;
+  }
+
+  .auth-card h2 {
+    font-size: 26px;
+  }
+}
+
+/* NAVEGACIÓN DE USUARIOS */
+
+nav .nav-registro,
+.boton-logout {
+  background: #00a896;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+nav .nav-registro:hover,
+.boton-logout:hover {
+  background: #008577;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .header-container nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+}
+
+/* BUSCADOR DE CURSOS */
+
+.buscador-cursos {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 8px 18px;
+  margin-bottom: 20px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+}
+
+.buscador-cursos svg {
+  color: #009e88;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.buscador-cursos input {
+  border: none;
+  background-color: transparent;
+  padding: 12px 5px;
+  font-size: 16px;
+  color: #102b4e;
+}
+
+.buscador-cursos input:focus {
+  box-shadow: none;
+  background-color: transparent;
+}
+
+.buscador-cursos:focus-within {
+  border-color: #009e88;
+  box-shadow: 0 0 0 3px rgba(0, 158, 136, 0.12);
+}
+
+.resultados-busqueda {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* PAGINACIÓN DEL CATÁLOGO */
+
+.pagination {
+  --bs-pagination-color: #009e88;
+  --bs-pagination-hover-color: #006d60;
+  --bs-pagination-active-bg: #009e88;
+  --bs-pagination-active-border-color: #009e88;
+  --bs-pagination-focus-box-shadow: 0 0 0 3px rgba(0, 158, 136, 0.15);
 }
